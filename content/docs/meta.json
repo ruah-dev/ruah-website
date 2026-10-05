@@ -12,6 +12,8 @@
     "ruah-verify",
     "ruah-opt",
     "ruah-watch",
-    "ruah-eval"
+    "ruah-eval",
+    "---Claude Code plugin---",
+    "map"
   ]
 }

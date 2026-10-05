@@ -21,6 +21,7 @@ export const navItems: (NavItem | NavGroup)[] = [
       { label: "Eval", href: "/tools/ruah-eval" },
       { label: "Converter", href: "/tools/ruah-conv" },
       { label: "Orchestrator", href: "/tools/ruah-orch" },
+      { label: "Map", href: "/docs/map" },
     ],
   },
   { label: "Docs", href: "/docs" },
