@@ -13,6 +13,8 @@ const toolDescriptions: Record<string, string> = {
   CLI: "Unified CLI router",
   Orchestrator: "Multi-agent coordination",
   Converter: "API spec \u2192 agent tools",
+  "Ruah for Mac": "Desktop app: map + agents",
+  "ruah map": "Architecture map in Claude Code",
 };
 
 function DesktopDropdown({ group }: { group: NavGroup }) {

@@ -12,6 +12,8 @@ const footerLinks = [
   {
     title: "Resources",
     links: [
+      { label: "Ruah for Mac", href: "/app" },
+      { label: "ruah map", href: "/map" },
       { label: "Documentation", href: "/docs" },
       { label: "Getting Started", href: "/docs/getting-started" },
     ],

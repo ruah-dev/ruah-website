@@ -1,12 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { InstallCommand } from "@/components/shared/terminal";
-import { ArrowRight, GithubLogo } from "@phosphor-icons/react";
+import { AppleLogo, ArrowRight, GithubLogo } from "@phosphor-icons/react";
 import Link from "next/link";
-import { useRef } from "react";
-import { Phantom } from "@/components/brand/phantom";
-import { WorkflowDiagram } from "@/components/landing/workflow-diagram";
+import { ProductStage } from "@/components/landing/product-stage";
 
 /**
  * SplitText — reveals text word-by-word.
@@ -51,28 +49,13 @@ function SplitText({
 
 export function Hero() {
   const reduced = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  // Subtle parallax — but DON'T fade the whole section opacity (CTAs must stay visible on scroll)
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
-    <section
-      ref={ref}
-      className="relative overflow-hidden pt-10 pb-12 md:pt-16 md:pb-20"
-    >
+    <section className="relative overflow-hidden pt-10 pb-12 md:pt-16 md:pb-20">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
-          {/* Left: copy + CTAs */}
-          <motion.div
-            className="relative z-10"
-            style={reduced ? undefined : { y: textY }}
-          >
-            {/* Eyebrow with live pulse */}
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          {/* Left: eyebrow + headline */}
+          <div className="relative z-10">
             <motion.div
               className="inline-flex items-center gap-2 rounded-full border border-surface-3 bg-surface-1/60 px-3 py-1.5 backdrop-blur"
               initial={reduced ? undefined : { opacity: 0, x: -20 }}
@@ -86,11 +69,11 @@ export function Hero() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-ruah-400" />
               </span>
               <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-warm-300">
-                Open-source toolchain · Built for AI agents
+                Mac app &middot; Claude Code plugin &middot; Open-source CLI
               </span>
             </motion.div>
 
-            <h1 className="mt-5 text-display text-[2.25rem] leading-[1.05] sm:text-5xl md:text-6xl lg:text-[4.25rem] [perspective:800px]">
+            <h1 className="mt-5 text-display text-[2.5rem] leading-[1.02] sm:text-6xl md:text-7xl lg:text-[5.25rem] [perspective:800px]">
               <SplitText text="The toolchain for" delay={0.15} />
               <br />
               <span className="italic text-ruah-400">
@@ -98,68 +81,67 @@ export function Hero() {
               </span>{" "}
               <SplitText text="development." delay={0.6} />
             </h1>
+          </div>
 
-            <motion.p
-              className="mt-6 max-w-xl text-lg leading-relaxed text-warm-300"
-              initial={reduced ? undefined : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-            >
-              Ruah gives every agent its own worktree, turns any API into
-              agent-ready tools, and runs it all from one CLI. Built for Claude
-              Code, OpenCode, Codex &mdash; and whatever ships next.
-            </motion.p>
+          {/* Right: lede + CTAs */}
+          <motion.div
+            className="relative z-10 lg:pb-3"
+            initial={reduced ? undefined : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="max-w-xl text-lg leading-relaxed text-warm-300">
+              Ruah maps your codebase into a living architecture, gives every
+              agent its own worktree, and turns any API into agent-ready tools.
+              Built for Claude Code, Cursor, Codex, OpenCode &mdash; and
+              whatever ships next.
+            </p>
 
-            <motion.div
-              className="mt-8 flex flex-col gap-4"
-              initial={reduced ? undefined : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <InstallCommand className="w-fit" />
+            <div className="mt-7 flex flex-col gap-4">
+              <InstallCommand className="w-fit max-w-full" />
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
-                  href="/docs"
-                  className="magnetic group inline-flex items-center gap-3 rounded-full bg-warm-50 px-6 py-3.5 text-sm font-medium text-surface-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white hover:shadow-[0_0_40px_-8px_rgba(240,238,233,0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ruah-400"
+                  href="/app"
+                  className="group inline-flex items-center gap-3 rounded-full bg-warm-50 px-6 py-3.5 text-sm font-medium text-surface-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white hover:shadow-[0_0_40px_-8px_rgba(240,238,233,0.3)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ruah-400"
                 >
-                  Start in 60s
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-surface-0/10 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-[1px] group-hover:scale-105">
+                  <AppleLogo size={15} weight="fill" />
+                  Get the Mac app
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-surface-0/10 transition-transform duration-300 group-hover:translate-x-1">
                     <ArrowRight size={13} weight="bold" />
                   </span>
+                </Link>
+
+                <Link
+                  href="/docs"
+                  className="inline-flex items-center gap-3 rounded-full border border-surface-3 px-6 py-3.5 text-sm font-medium text-warm-200 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-warm-600 hover:text-warm-100 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ruah-400"
+                >
+                  Start in 60s
                 </Link>
 
                 <a
                   href="https://github.com/ruah-dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="magnetic group inline-flex items-center gap-3 rounded-full border border-surface-3 px-6 py-3.5 text-sm font-medium text-warm-200 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-warm-600 hover:text-warm-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ruah-400"
+                  aria-label="Ruah on GitHub"
+                  className="inline-flex h-[50px] w-[50px] items-center justify-center rounded-full border border-surface-3 text-warm-200 transition-all duration-500 hover:border-warm-600 hover:text-warm-100 active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ruah-400"
                 >
-                  <GithubLogo size={16} weight="fill" />
-                  <span>View on GitHub</span>
+                  <GithubLogo size={17} weight="fill" />
                 </a>
               </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Right: workflow diagram + phantom */}
-          <motion.div
-            className="relative"
-            initial={reduced ? undefined : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {/* Ambient glow */}
-            <div className="absolute inset-0 -m-8 rounded-[50%] bg-ruah-400/[0.08] blur-[100px]" />
-
-            <WorkflowDiagram className="relative z-10" />
-
-            {/* Phantom peeking over the diagram corner */}
-            <div className="absolute -top-14 -right-6 md:-top-16 md:-right-10 z-20 pointer-events-none">
-              <Phantom expression="thinking" size={96} />
             </div>
           </motion.div>
         </div>
+
+        {/* Product stage: desktop app / plugin / CLI */}
+        <motion.div
+          className="mt-14 md:mt-20"
+          initial={reduced ? undefined : { opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <ProductStage />
+        </motion.div>
       </div>
     </section>
   );
